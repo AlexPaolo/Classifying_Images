@@ -34,7 +34,9 @@ from print_functions_for_lab_checks import *
 def main():
     # TODO: 1. Define start_time to measure total program runtime by
     # collecting start time
-    start_time = None
+    start_time = time()
+
+    sleep(75)
     
     # TODO: 2. Define get_input_args() function to create & retrieve command
     # line arguments
@@ -43,7 +45,16 @@ def main():
     # TODO: 3. Define get_pet_labels() function to create pet image labels by
     # creating a dictionary with key=filename and value=file label to be used
     # to check the accuracy of the classifier function
-    answers_dic = get_pet_labels()
+    answers_dic = get_pet_labels(in_arg.dir)
+
+    print("\nanswer_dic has ", len(answers_dic), " key-value-pair. \nBelow are them.")
+
+    prnt = 0
+
+    for key in answers_dic:
+        if prnt < 10:
+                print("%2d key: %-30s label: %-26s" % (prnt+1, key, answers_dic[key]))
+        prnt +=1
 
     # TODO: 4. Define classify_images() function to create the classifier 
     # labels with the classifier function using in_arg.arch, comparing the 
@@ -67,11 +78,11 @@ def main():
 
     # TODO: 1. Define end_time to measure total program runtime
     # by collecting end time
-    end_time = None
+    end_time = time()
 
     # TODO: 1. Define tot_time to computes overall runtime in
     # seconds & prints it in hh:mm:ss format
-    tot_time = None
+    tot_time = end_time - start_time
     print("\n** Total Elapsed Runtime:", tot_time)
 
 
@@ -98,10 +109,22 @@ def get_input_args():
     Returns:
      parse_args() -data structure that stores the command line arguments object  
     """
-    pass
+    #pass
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--dir', type = str, default = 'my_folder/', 
+                    help = 'path to the folder my_folder')
+    parser.add_argument('--num', type = int, default = 1, 
+                    help = 'Number (integer) input') 
+    parser.add_argument('--dogfile', type = str, default='dognames.txt',
+                        help='text file that has dognames') 
+
+    in_args = parser.parse_args()
+    print("Argument 1:", in_args.dir, "  Argument 2:", in_args.num)
 
 
-def get_pet_labels():
+
+def get_pet_labels(image_dir):
+    
     """
     Creates a dictionary of pet labels based upon the filenames of the image 
     files. Reads in pet filenames and extracts the pet image labels from the 
@@ -114,7 +137,30 @@ def get_pet_labels():
      petlabels_dic - Dictionary storing image filename (as key) and Pet Image
                      Labels (as value)  
     """
-    pass
+
+    in_files = listdir(image_dir)
+
+    pet_label_dic = dict()
+
+    for idx in range(0, len(in_files), 1):
+        if in_files[idx][0] != ".":
+            image_name = in_files[idx].split("_")
+            pet_label = ""
+
+            for word in image_name:
+                if word.isalpha():
+                    pet_label += word.lower() + " "
+        
+        pet_label = pet_label.strip()
+
+        if in_files[idx] not in pet_label_dic:
+            pet_label_dic[in_files[idx]] = pet_label
+
+        else:
+            print("Warning duplicate", in_files[idx])
+    
+    return(pet_label_dic)
+    
 
 
 def classify_images():

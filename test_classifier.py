@@ -18,12 +18,12 @@
 from classifier import classifier 
 
 # Defines a dog test image from pet_images folder
-test_image="pet_images/Collie_03797.jpg"
+test_image="pet_images/skunk_029.jpg"
 
 # Defines a model architecture to be used for classification
 # NOTE: this function only works for model architectures: 
 #      'vgg', 'alexnet', 'resnet'  
-model = "vgg"
+model = "alexnet"
 
 # Demonstrates classifier() functions usage
 # NOTE: image_classication is a text string - It contains mixed case(both lower
